@@ -1,0 +1,29 @@
+name: 'PR Approval Notifier'
+description: >
+  Posts a rich Slack notification with an AI-generated summary
+  when a pull request is approved.
+author: 'garrettsullivan'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  slack_webhook_url:
+    description: 'Slack Incoming Webhook URL'
+    required: true
+  anthropic_api_key:
+    description: 'Anthropic API key for Claude Haiku 4.5'
+    required: true
+  github_token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+  max_diff_chars:
+    description: 'Maximum characters of diff to send to Claude (default 90000)'
+    required: false
+    default: '90000'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
